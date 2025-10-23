@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="Assests/Favicon/C Logo Black (1).png">
+  <title>Who's Moving Us: SUMAYYA VALLY</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0c0d;
+      --surface: #131316;
+      --text: #eaeaea;
+      --muted: #a9a9b3;
+      --accent: #d7b77a; /* warm editorial gold */
+      --card: #16161a;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 14px;
+      --ring: 0 0 0 2px rgba(215,183,122,.2);
+    }
+    [data-theme="light"] {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --text: #1b1b1b;
+      --muted: #5e5e66;
+      --accent: #3a4ad9; /* refined cobalt for light mode */
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --ring: 0 0 0 2px rgba(58,74,217,.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 70% -200px, rgba(215,183,122,.08), transparent 60%), var(--bg);
+      letter-spacing: 0.1px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+    }
+    .nav {
+      max-width: 1700px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: baseline; gap: 10px;
+      text-decoration: none; color: var(--text);
+    }
+    .brand h1 {
+      margin: 0; font: 700 60px/1 Playfair Display, serif; letter-spacing: 1px;
+    }
+    .brand span {
+      font-size: 12px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 2px;
+    }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+      background: color-mix(in srgb, var(--card) 86%, transparent);
+      color: var(--text);
+      padding: 8px 12px; border-radius: 999px; cursor: pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible { outline: none; box-shadow: var(--ring); }
+    .toggle {
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+        .sub-nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0px 10px;
+}
+
+.sub-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 24px; /* space between links */
+  justify-content: center; /* or center if you prefer */
+}
+
+.sub-nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.sub-nav a:hover {
+  color: var(--muted);
+}
+
+    /* Hero */
+    .hero {
+      max-width: 1100px; margin: 24px auto 10px; padding: 10px 20px 0;
+    }
+    .kicker {
+      text-transform: uppercase; font-size: 11px; letter-spacing: 2px; color: var(--muted);
+    }
+    .title {
+      margin: 6px 0 12px;
+      font: 700 48px/1.05 Playfair Display, serif;
+      letter-spacing: 0.2px;
+    }
+    .subtitle {
+      margin: 0; max-width: 680px; color: var(--muted); font-size: 1.25rem; line-height: 1.6;
+    }
+
+    /* Grid */
+    .grid {
+      max-width: 1100px; margin: 24px auto 80px; padding: 0 20px;
+      display: grid; grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+    .card {
+      grid-column: span 4; /* 3 across on desktop */
+      display: flex; flex-direction: column; gap: 12px;
+      background: var(--card);
+      border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transform: translateY(16px);
+      opacity: 0;
+      transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s ease;
+    }
+    .card.in { transform: translateY(0); opacity: 1; }
+    .thumb {
+      position: relative; overflow: hidden; aspect-ratio: 4/5; /* IG-friendly */
+      background: #0f0f11;
+    }
+    .thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.02);
+      transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .3s ease;
+      filter: saturate(1) contrast(1.02);
+    }
+    .card:hover .thumb img { transform: scale(1.06); }
+    .badge {
+      position: absolute; left: 10px; bottom: 10px;
+      background: color-mix(in srgb, var(--bg) 70%, transparent);
+      border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+      color: var(--text); font-size: 12px; padding: 6px 10px; border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+    .content { padding: 12px 14px 16px; display: grid; gap: 8px; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      font-size: 11px; color: var(--muted); border: 1px dashed color-mix(in srgb, var(--text) 16%, transparent);
+      padding: 4px 8px; border-radius: 999px;
+    }
+    .h2 {
+      margin: 2px 0; font: 700 20px/1.25 Playfair Display, serif;
+    }
+    .meta {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; color: var(--muted); font-size: 12px;
+    }
+    .actions { display: flex; gap: 8px; }
+    .pill {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--text); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      padding: 8px 12px; border-radius: 999px; cursor: pointer;
+      transition: transform .2s ease;
+    }
+    .pill:hover { transform: translateY(-1px); }
+
+    /* Responsive */
+    @media (max-width: 1000px) { .card { grid-column: span 6; } }
+    @media (max-width: 640px) {
+      .title { font-size: 34px; }
+      .grid { gap: 16px; }
+      .card { grid-column: span 12; }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      background: color-mix(in srgb, var(--bg) 85%, #000 15%);
+      display: none; opacity: 0;
+      transition: opacity .35s ease;
+    }
+    .lightbox.open { display: grid; opacity: 1; }
+    .lb-wrap {
+      max-width: 1100px; width: 100%; margin: auto; padding: 24px;
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .lb-wrap { grid-template-columns: 1fr; }
+    }
+    .viewer {
+      position: relative; aspect-ratio: 4/5; overflow: hidden;
+      border-radius: var(--radius); background: #0f0f11;
+      border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+      box-shadow: var(--shadow);
+    }
+    .slides { height: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
+      transition: transform .5s cubic-bezier(.2,.8,.2,1);
+    }
+    .slides img { width: 100%; height: 100%; object-fit: cover; }
+    .nav-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: color-mix(in srgb, var(--bg) 60%, transparent);
+      border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+      color: var(--text); padding: 8px 10px; border-radius: 999px; cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+    .prev { left: 10px; } .next { right: 10px; }
+    .close-btn {
+      position: absolute; top: 16px; right: 16px;
+      padding: 8px 10px; border-radius: 999px; cursor: pointer;
+      background: color-mix(in srgb, var(--bg) 60%, transparent);
+      border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+      color: var(--text);
+      backdrop-filter: blur(10px);
+    }
+    .thumbs {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px;
+    }
+    .thumbs button {
+      aspect-ratio: 1/1; overflow: hidden; border-radius: 10px;
+      border: 2px solid transparent; cursor: pointer; padding: 0; background: none;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .thumbs button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumbs button.active { border-color: var(--accent); transform: translateY(-1px); }
+
+    .lb-meta { display: grid; gap: 14px; }
+    .lb-title { font: 700 28px/1.2 Playfair Display, serif; margin: 0; }
+    .lb-desc { color: var(--muted); line-height: 1.6; margin: 0; }
+    .lb-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lb-tag { font-size: 12px; padding: 6px 10px; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); }
+
+    /* Embeds (optional) */
+    .embed {
+      border-radius: 12px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+    }
+
+    /* Subtle parallax in hero image (if you add one later) */
+    .parallax { transform: translateY(var(--shift, 0px)); transition: transform .1s linear; will-change: transform; }
+
+    /* Motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .card, .slides, .thumb img, .btn { transition: none !important; }
+    }
+
+    .full-bleed img {
+  width: 100vw;     /* full viewport width */
+  height: auto;
+  display: block;
+}
+
+    .para{
+        font-size: 1.35rem;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <header class="site-header" role="banner">
+    <nav class="nav" aria-label="Top navigation">
+      <a class="brand" href="#" aria-label="Home">
+        <h1><b><i>CORDONIA</i></b></h1><span>Visual Magazine</span>
+      </a>
+      <div class="controls">
+        <button id="themeToggle" class="btn toggle" aria-pressed="true" title="Toggle theme">Dark • Light</button>
+        <a class="btn" href="https://instagram.com/godhasdonia" target="_blank" rel="noopener">Follow @godhasdonia</a>
+        <a class="btn" href="https://instagram.com/godhasdonia" target="_blank" rel="noopener">Log in</a>
+        <a class="btn" href="https://instagram.com/godhasdonia" target="_blank" rel="noopener">Sign in</a>
+      </div>
+    </nav>
+    <div> 
+        <!-- New navigation menu under header -->
+        <nav class="sub-nav" aria-label="Main navigation">
+        <ul>
+          <h2><li><a href="index.html">Home</a></li></h2>
+          <h2><li><a href="discover.html">Discover</a></li></h2>
+          <h2><li><a href="radio.html">Highlife Radio</a></li></h2>
+          <h2><li><a href="shop.html">Shop</a></li></h2>
+        </ul>
+        </nav>
+      </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="kicker">Article</div>
+        <h2 class="title">Who's Moving Us: <br> <b><i>SUMAYYA VALLY</i></b> - Architect of Posibility</h2>
+        <p class="subtitle">Sumayya Vally has shown us what it means to design with memory, community, and imagination at the centre. From Johannesburg to London, her work with Counterspace proves that architecture can be a stage for ritual, a platform for gathering, and a living archive for erased stories.
+    </section>
+    <div class="full-bleed">
+        <img src="Assests/Sumayya/PinUp 3(Bolade Banjo edit).jpg" >
+      </div>
+    <section class="hero">  
+        <div class="body">
+        <p class="subtitle">PinUp Magazine - Photographer: Bolade Banjo</p>
+        <h2 class="title">Meet <b><i>SUMMAYA VALLY:</i></b></h2>
+        <p class="para"><b><i>SUMAYYA VALLY</i></b> is a Johannesburg-born architect and founder of Counterspace who layers architecture with art, sound and community in a practice steeped in African and Islamic heritage. A TIME100 Next honoree and Dezeen Emerging Architect of 2023, she became the youngest person ever commissioned to design London’s Serpentine Pavilion (2021) <b><i>VALLY</i></b> now operates globally, from Joburg to London and Jeddah, drawing on local memory to make new civic spaces. </p>
+
+        <h2 class="title">Cross-Disciplinary Practice:</h2>
+        <p class="para"><b><i>VALLY</i></b> openly celebrates creativity across media. She admires architects like David Adjaye who “use a lens of difference as a creative force…[working] with music…furniture and product design”.Her own portfolio ranges from site-specific sound installations and films to food events and community workshops, proving that “there are installations, film and sound pieces, projects around food, [and] community-focused schemes” alongside traditional buildings.As she puts it, everyday dress, decoration and design “have the potential to resonate within the infrastructure of architecture itself by injecting magic”.This syncretic approach, blending city rituals, craft and sound into design, echoes Cordonia’s ethos of boundary-breaking creativity.</p>
+        <img src="Assests/Sumayya/Nowness 1(Stella Scott(Prod)).jpg" width="1050px">
+        <p class="subtitle">Still from Nowness - Producer: Stella Scott</p>
+        
+        <h2 class="title">Counterspace: Rewriting the Canon</h2>
+        <p class="para">Counterspace (founded 2015) embodies <b><i>VALLY</i></b> ’s decolonial mission. As she explains, the studio was born from a desire to “fix” what her education ignored: she and her peers “failed to see our own contexts reflected in the curriculum” . Inspired by Johannesburg’s vibrancy and segregation alike, Counterspace now “describes cities and their histories, and imagines them and their futures”. </p> 
+
+        <p class="para">The firm explicitly develops “design forms that are specific to the continent” through research, publishing and built work. Current projects express hybrid identities, African, Islamic and diasporic, crafting new worlds rather than simply rejecting colonial ones . This philosophy, building a new design canon from lived culture, dovetails with Cordonia’s mission to foreground indigenous knowledge and community narratives in creative work. </p>
+        <!--<img src="Assests/Counterspace-Serpentine 2.jpg" width="1050px">-->
+
+        <h2 class="title">Ritual, Memory & Community:</h2>
+        <p class="para">At Counterspace, rituals and collective memory are building blocks. In Dhaka (2023) <b><i>VALLY</i></b> staged They Who Brings Rain Brings Life: a rain-ceremony performance where women washed an unfired-clay pavilion until it dissolved into the river. This act made a living architecture of community memory.</p>
+        <img src="Assests/Sumayya/Islamic Arts Biennale 23 (2) copy.png">
+        <img src="Assests/Sumayya/Islamic Arts Biennale 23 (3) copy.png">
+        <p class="subtitle">Islamic Arts Biennale 2023 - Photographer: Marco Cappelletti</p>
+        <p class="para">The 2021 Serpentine Pavilion (London) was VALLY’s most famous commission and a case study in her approach. Counterspace built it from reclaimed cork, steel and timber, its pink-and-brown forms “abstract[ing] and splic[ing] elements” of London’s diasporic architecture. The design drew on London landmarks, from early mosques to clubs, bookshops and Carnival venues, honoring “existing and erased places that have held communities over time”.<b><i>VALLY</i></b> describes the Pavilion as centered on “amplifying and collaborating with multiple and diverse voices…in themes of identity, community, belonging and gathering”. The project even sent four smaller “fragments” of the Pavilion into London community centers, physically extending the idea of gathering into the city fabric.Through this work, she showed how architecture can be a communal altar,  a concept that deeply inspires Cordonia’s own community-based design values.</p>
+
+        <img src="Assests/Sumayya/Islamic Arts Biennale 23 copy.png">
+        <p class="subtitle">Islamic Arts Biennale 2023 - Photographer: Marco Cappelletti</p>
+        <!--<p class="para">The 2021 Serpentine Pavilion (London) was VALLY’s most famous commission and a case study in her approach. Counterspace built it from reclaimed cork, steel and timber, its pink-and-brown forms “abstract[ing] and splic[ing] elements” of London’s diasporic architecture. The design drew on London landmarks, from early mosques to clubs, bookshops and Carnival venues, honoring “existing and erased places that have held communities over time”.<b><i>VALLY</i></b> describes the Pavilion as centered on “amplifying and collaborating with multiple and diverse voices…in themes of identity, community, belonging and gathering”. The project even sent four smaller “fragments” of the Pavilion into London community centers, physically extending the idea of gathering into the city fabric.Through this work, she showed how architecture can be a communal altar,  a concept that deeply inspires Cordonia’s own community-based design values.</p>-->
+
+        <h2 class="title">Serpentine Pavilion: A Gathering Place</h2>
+        <p class="para">The 2021 Serpentine Pavilion (London) was <b><i>VALLY</i></b> ’s most famous commission and a case study in her approach. Counterspace built it from reclaimed cork, steel and timber, its pink-and-brown forms “abstract[ing] and splic[ing] elements” of London’s diasporic architecture. The design drew on London landmarks, from early mosques to clubs, bookshops and Carnival venues, honoring “existing and erased places that have held communities over time”.<b><i>VALLY</i></b> describes the Pavilion as centered on “amplifying and collaborating with multiple and diverse voices…in themes of identity, community, belonging and gathering”. The project even sent four smaller “fragments” of the Pavilion into London community centers, physically extending the idea of gathering into the city fabric.Through this work, she showed how architecture can be a communal altar,  a concept that deeply inspires Cordonia’s own community-based design values.</p>
+        <img src="Assests/Sumayya/Counterspace-Serpentine 3  (2).jpg">
+        <img src="Assests/Sumayya/Counterspace-Serpentine 3  (1).jpg">
+
+        <h2 class="title">Shared Vision: Cordonia & Counterspace</h2>
+        <p class="para">VALLY’s ideals resonate strongly with Cordonia’s. She argues architecture should address the human condition, it can “make an offering about…people…about our relationships to each other and…place”. She also reminds us that we are “all insiders and outsiders” in culture, that identity is hybrid and plural. Crucially, VALLY sees aesthetics as political: “Joy, imagination and beauty…are deeply political tools to express difference and to present alternative worlds”. Tatenda observes that Cordonia shares this conviction,  that design and beauty can be engines of social change. Above all, VALLY’s optimism and collaborative spirit (“we have so many worlds to imagine”) challenge Cordonia to keep pushing creative boundaries while staying grounded in community.</p>
+
+        <h2 class="title">Tatenda's Perspective:</h2>
+        <p class="para">As Creative Director at Cordonia, Tatenda speaks with equal parts admiration and critical energy. He praises how VALLY confronts “colonial constructs” embedded in architecture and recasts them through an African lens. VALLY’s insistence that “beauty…is the most powerful and integral part of social justice and transformation”, placing aesthetics at the core of activism, resonates deeply with Cordonia’s vision. At the same time, Tatenda notes that VALLY constantly redefines the field (mixing music, prayer and craft into buildings) in ways that challenge Cordonia to think bigger. In every project, Tatenda sees proof that design can be visionary and visceral, global and local, exactly the balance Cordonia strives to celebrate. </p>
+        
+        <img src="Assests/Sumayya/10Magazine Junya Sumayya(Anna Stokland).jpg" height: 500px;>
+       <div class="embed">
+        <blockquote 
+        class="instagram-media" 
+        data-instgrm-permalink="https://www.instagram.com/p/DMQJBbMIH8V/?utm_source=ig_embed&amp;utm_campaign=loading"
+        data-instgrm-version="14" 
+        style="background:#FFF; border:0; margin: 1px; max-width:540px; min-width:326px; padding:0; width:100%;">
+        </blockquote>
+      </div>
+      <script async src="https://www.instagram.com/embed.js"></script>
+
+    </div>
+    </section> 
+    
+    <section class="grid" id="grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Lightbox -->
+  <aside class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Post viewer">
+    <div class="lb-wrap">
+      <div class="viewer">
+        <button class="close-btn" id="closeLightbox" aria-label="Close">✕</button>
+        <button class="nav-btn prev" id="prevSlide" aria-label="Previous">◀</button>
+        <button class="nav-btn next" id="nextSlide" aria-label="Next">▶</button>
+        <div class="slides" id="slides"></div>
+      </div>
+      <div class="lb-sidebar">
+        <div class="lb-meta">
+          <h3 class="lb-title" id="lbTitle"></h3>
+          <p class="lb-desc" id="lbDesc"></p>
+          <div class="lb-tags" id="lbTags"></div>
+          <div class="thumbs" id="thumbs"></div>
+          <!-- Optional: embed the original Instagram post (replace URL) -->
+          <!-- <div class="embed">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/XXXXXXXXX/" data-instgrm-version="14"></blockquote>
+            <script async src="//www.instagram.com/embed.js"></script>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // Utilities
+    const qs = s => document.querySelector(s);
+    const qsa = s => Array.from(document.querySelectorAll(s));
+
+    // Theme toggle
+    const themeBtn = qs('#themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) document.body.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      themeBtn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    });
+
+    // Reveal on scroll
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); }});
+    }, { threshold: .2 });
+
+    // State
+    let POSTS = [];
+    let current = { post: null, index: 0 };
+
+    // Build grid
+    function renderGrid() {
+      const grid = qs('#grid');
+      grid.innerHTML = '';
+      POSTS.forEach((post, i) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.setAttribute('tabindex', '0');
+        card.innerHTML = `
+          <div class="thumb">
+            <img loading="lazy" src="${post.cover}" alt="${escapeHtml(post.title)}" />
+            <div class="badge">${post.slides.length} slides</div>
+          </div>
+          <div class="content">
+            <div class="tags">${post.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
+            <h3 class="h2">${escapeHtml(post.title)}</h3>
+            <div class="meta">
+              <span>${new Date(post.date).toLocaleDateString()}</span>
+              <div class="actions">
+                <button class="pill" data-open="${i}">Open</button>
+              </div>
+            </div>
+          </div>
+        `;
+        card.querySelector('[data-open]').addEventListener('click', () => openLightbox(i, 0));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i, 0); }
+        });
+        grid.appendChild(card);
+        revealObserver.observe(card);
+      });
+    }
+
+    // Lightbox
+    const lb = qs('#lightbox');
+    const slidesEl = qs('#slides');
+    const thumbsEl = qs('#thumbs');
+    const lbTitle = qs('#lbTitle');
+    const lbDesc = qs('#lbDesc');
+    const lbTags = qs('#lbTags');
+
+    function openLightbox(postIndex, slideIndex=0) {
+      current.post = POSTS[postIndex];
+      current.index = slideIndex;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      // Fill meta
+      lbTitle.textContent = current.post.title;
+      lbDesc.textContent = current.post.description || '';
+      lbTags.innerHTML = current.post.tags.map(t => `<span class="lb-tag">${escapeHtml(t)}</span>`).join('');
+      // Slides
+      slidesEl.innerHTML = current.post.slides.map(s => `
+        <figure>
+          <img src="${s.src}" alt="${escapeHtml(s.alt || current.post.title)}" />
+        </figure>
+      `).join('');
+      // Thumbs
+      thumbsEl.innerHTML = current.post.slides.map((s, i) => `
+        <button data-goto="${i}" aria-label="Go to slide ${i+1}">
+          <img src="${s.src}" alt="">
+        </button>
+      `).join('');
+      qsa('[data-goto]').forEach(btn => btn.addEventListener('click', e => goToSlide(parseInt(btn.dataset.goto, 10))));
+      updateSlide();
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSlide() {
+      const n = current.index;
+      slidesEl.style.transform = `translateX(${-n * 100}%)`;
+      qsa('.thumbs button').forEach((b, i) => b.classList.toggle('active', i === n));
+    }
+
+    function nextSlide() {
+      current.index = (current.index + 1) % current.post.slides.length;
+      updateSlide();
+    }
+    function prevSlide() {
+      current.index = (current.index - 1 + current.post.slides.length) % current.post.slides.length;
+      updateSlide();
+    }
+    function goToSlide(i) { current.index = i; updateSlide(); }
+
+    qs('#nextSlide').addEventListener('click', nextSlide);
+    qs('#prevSlide').addEventListener('click', prevSlide);
+    qs('#closeLightbox').addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+
+    // Keyboard & swipe
+    window.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+    let touchStartX = 0;
+    slidesEl.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX, { passive: true });
+    slidesEl.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) dx < 0 ? nextSlide() : prevSlide();
+    });
+
+    // Parallax feel for any element with .parallax (optional)
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      qsa('.parallax').forEach(el => el.style.setProperty('--shift', Math.min(40, y * 0.06) + 'px'));
+    }, { passive: true });
+
+    // Escape HTML
+    function escapeHtml(s) { return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    // Load data from inline JSON
+    function loadData() {
+      const raw = document.getElementById('data-posts')?.textContent || '[]';
+      const arr = JSON.parse(raw);
+      // sort newest first
+      POSTS = arr.sort((a,b) => new Date(b.date) - new Date(a.date));
+      renderGrid();
+    }
+    loadData();
+  </script>
+
+  <!-- Data: update this block with your posts -->
+  <script type="application/json" id="data-posts">
+  [
+    {
+      "title": "The Quiet Bold — Minimal Luxury in 5 Slides",
+      "date": "2025-08-01",
+      "tags": ["Style", "Editorial", "Minimal"],
+      "cover": "assets/quiet-bold/cover.jpg",
+      "description": "A distilled look at quiet luxury: clean lines, muted palettes, and textures that whisper.",
+      "slides": [
+        { "src": "assets/quiet-bold/01.jpg", "alt": "Muted palette with tailored coat" },
+        { "src": "assets/quiet-bold/02.jpg", "alt": "Textural knit close-up" },
+        { "src": "assets/quiet-bold/03.jpg", "alt": "Monochrome outfit with statement bag" },
+        { "src": "assets/quiet-bold/04.jpg", "alt": "Editorial layout with serif headline" },
+        { "src": "assets/quiet-bold/05.jpg", "alt": "Street style portrait in soft light" }
+      ]
+    },
+    {
+      "title": "Palette Study — Cobalt Accents",
+      "date": "2025-07-20",
+      "tags": ["Color", "Moodboard"],
+      "cover": "assets/cobalt/cover.jpg",
+      "description": "How one accent cuts through neutrals. Cobalt as a focal point across looks and layouts.",
+      "slides": [
+        { "src": "assets/cobalt/01.jpg" },
+        { "src": "assets/cobalt/02.jpg" },
+        { "src": "assets/cobalt/03.jpg" },
+        { "src": "assets/cobalt/04.jpg" }
+      ]
+    },
+    {
+      "title": "Type & Texture — Editorial Grids",
+      "date": "2025-07-05",
+      "tags": ["Design", "Grid", "Process"],
+      "cover": "assets/type-texture/cover.jpg",
+      "description": "Behind the slides: how type scale and grid rhythm shape the story.",
+      "slides": [
+        { "src": "assets/type-texture/01.jpg" },
+        { "src": "assets/type-texture/02.jpg" },
+        { "src": "assets/type-texture/03.jpg" }
+      ]
+    }
+  ]
+  </script>
+</body>
+</html>
