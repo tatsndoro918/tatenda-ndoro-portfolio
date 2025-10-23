@@ -1,0 +1,247 @@
+CREATE DATABASE cordonia_data;
+USE cordonia_data;
+
+-- DEFINING SCHEMA ---
+
+CREATE TABLE instagram_posts (
+    post_id INT PRIMARY KEY AUTO_INCREMENT,
+    post_date DATE,
+    caption VARCHAR(255),
+    views INT,
+    likes INT,
+    comments INT,
+    saves INT,
+    shares INT
+);
+
+CREATE TABLE articles (
+  article_id INT PRIMARY KEY AUTO_INCREMENT,
+  title VARCHAR(255),
+  author VARCHAR(100),
+  category VARCHAR(50),
+  publish_date DATE,
+  feature_tag VARCHAR(50),
+  cover_image VARCHAR(255)
+);
+
+-- CHILD TABLE --
+
+CREATE TABLE article_metrics (
+  metric_id INT PRIMARY KEY AUTO_INCREMENT,
+  article_id INT,
+  post_id INT,
+  impressions INT,
+  engagement_rate DECIMAL(5,2),
+  reach INT,
+  FOREIGN KEY (article_id) REFERENCES articles(article_id),
+  FOREIGN KEY (post_id) REFERENCES instagram_posts(post_id)
+);
+
+-- IMPORT Cordonia Instagram Insight.cvs --
+
+LOAD DATA INFILE 'C:/path/Codonia Instagram Insight.csv'
+INTO TABLE instagram_insights
+FIELDS TERMINATED BY ',' 
+LINES TERMINATED BY '\n'
+IGNORE 1 LINES;
+
+
+-- POSTS DATA FROM CSV DATA SOURCE --
+
+INSERT INTO instagram_posts (post_date, caption, views, likes, comments, saves, shares)
+VALUES
+('2025-07-01', 'Sumayya Vally feature', 1840, 220, 18, 44, 26),
+('2025-07-03', 'Brands Under the Radar – IN COMPANY Glassware', 1735, 210, 15, 38, 21),
+('2025-07-05', 'Afrofuturism 2 – Part 2', 1560, 200, 14, 33, 19),
+('2025-07-07', 'Nüumago Accessories Reimagined', 1490, 188, 11, 28, 16),
+('2025-07-09', 'Joshua Futura – The Hood Fav', 1650, 205, 16, 37, 22),
+('2025-07-11', 'TheOdd – Where Dysphoria Meets Design', 1590, 192, 12, 29, 18),
+('2025-07-13', 'Quiet Bold – Minimal Luxury in 5 Slides', 1720, 208, 17, 35, 20),
+('2025-07-15', 'Palette Study – Cobalt Accents', 1785, 214, 19, 40, 24),
+('2025-07-18', 'Type & Texture – Editorial Grids', 1695, 203, 15, 33, 19),
+('2025-07-20', 'Local Sound Check – Behind the Mix', 1620, 196, 13, 28, 16);
+
+-- MAP WEBSITE ARTICLES --
+
+INSERT INTO articles (title, author, category, publish_date, feature_tag, cover_image)
+VALUES
+('Who\'s Moving Us – Sumayya Vally (Architect of Possibility)', 'Tatenda Ndoro', 'Culture', '2025-07-18', 'Sumayya Vally', 'Assets/Sumayya/Cover.png'),
+('Let\'s Talk About – Afrofuturism 2 Part 2', 'Tatenda Ndoro', 'Design', '2025-07-05', 'Afrofuturism', 'Assets/Futurism 2/Cover Page With nothing.png'),
+('Brands Under the Radar – IN COMPANY', 'Tatenda Ndoro', 'Brands', '2025-07-03', 'IN COMPANY', 'Assets/In Company/pic 12.png'),
+('Brands Under the Radar – NÜUMAGO', 'Tatenda Ndoro', 'Brands', '2025-07-07', 'NÜUMAGO', 'Assets/Nuumago/Cover Nothing.png'),
+('Local Sound Check – Joshua Futura', 'Tatenda Ndoro', 'Music', '2025-07-09', 'Joshua Futura', 'Assets/Joshua/Background No Extras.png'),
+('Brands Under the Radar – THEODD', 'Tatenda Ndoro', 'Design', '2025-07-11', 'THEODD', 'Assets/TheOdd/Cover Back.png');
+
+-- LINK POST TO ARTICLE --
+
+INSERT INTO article_metrics (article_id, post_id, impressions, engagement_rate, reach)
+VALUES
+(1, 1, 1840, 0.15, 1600),
+(2, 3, 1560, 0.13, 1410),
+(3, 2, 1735, 0.14, 1550),
+(4, 4, 1490, 0.12, 1330),
+(5, 5, 1650, 0.13, 1480),
+(6, 6, 1590, 0.12, 1400);
+
+-- FOREIGN KEY ERROR CODE: 1452(Foreign key constraint fails) --
+(I inserted into articles and instagram_posts without specifying IDs)
+
+-- RESET AND INSERT CORRECT IDs --
+
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS article_metrics;
+DROP TABLE IF EXISTS articles;
+DROP TABLE IF EXISTS instagram_posts;
+SET FOREIGN_KEY_CHECKS = 1;
+
+(Recreate parent tables)
+
+CREATE TABLE articles (
+  article_id INT PRIMARY KEY,
+  title VARCHAR(255),
+  author VARCHAR(100),
+  category VARCHAR(50),
+  publish_date DATE,
+  feature_tag VARCHAR(50),
+  cover_image VARCHAR(255)
+) ENGINE=InnoDB;
+
+CREATE TABLE instagram_posts (
+  post_id INT PRIMARY KEY,
+  post_date DATE,
+  caption VARCHAR(255),
+  views INT,
+  likes INT,
+  comments INT,
+  saves INT,
+  shares INT
+) ENGINE=InnoDB;
+
+(Recreate child table)
+
+CREATE TABLE article_metrics (
+  metric_id INT PRIMARY KEY AUTO_INCREMENT,
+  article_id INT,
+  post_id INT,
+  impressions INT,
+  engagement_rate DECIMAL(5,2),
+  reach INT,
+  FOREIGN KEY (article_id) REFERENCES articles(article_id),
+  FOREIGN KEY (post_id) REFERENCES instagram_posts(post_id)
+) ENGINE=InnoDB;
+
+(Parent table data)
+INSERT INTO articles (article_id, title, author, category, publish_date, feature_tag, cover_image) VALUES
+(1, 'Who''s Moving Us – Sumayya Vally (Architect of Possibility)', 'Tatenda Ndoro', 'Culture', '2025-07-18', 'Sumayya Vally', 'Assets/Sumayya/Cover.png'),
+(2, 'Let''s Talk About – Afrofuturism 2 Part 2', 'Tatenda Ndoro', 'Design', '2025-07-05', 'Afrofuturism', 'Assets/Futurism 2/Cover Page With nothing.png'),
+(3, 'Brands Under the Radar – IN COMPANY', 'Tatenda Ndoro', 'Brands', '2025-07-03', 'IN COMPANY', 'Assets/In Company/pic 12.png'),
+(4, 'Brands Under the Radar – NÜUMAGO', 'Tatenda Ndoro', 'Brands', '2025-07-07', 'NÜUMAGO', 'Assets/Nuumago/Cover Nothing.png'),
+(5, 'Local Sound Check – Joshua Futura', 'Tatenda Ndoro', 'Music',  '2025-07-09', 'Joshua Futura', 'Assets/Joshua/Background No Extras.png'),
+(6, 'Brands Under the Radar – THEODD', 'Tatenda Ndoro', 'Design',  '2025-07-11', 'THEODD', 'Assets/TheOdd/Cover Back.png');
+
+INSERT INTO articles (article_id, title, author, category, publish_date, feature_tag, cover_image) VALUES
+(1, 'Who''s Moving Us – Sumayya Vally (Architect of Possibility)', 'Tatenda Ndoro', 'Culture', '2025-07-18', 'Sumayya Vally', 'Assets/Sumayya/Cover.png'),
+(2, 'Let''s Talk About – Afrofuturism 2 Part 2', 'Tatenda Ndoro', 'Design', '2025-07-05', 'Afrofuturism', 'Assets/Futurism 2/Cover Page With nothing.png'),
+(3, 'Brands Under the Radar – IN COMPANY', 'Tatenda Ndoro', 'Brands', '2025-07-03', 'IN COMPANY', 'Assets/In Company/pic 12.png'),
+(4, 'Brands Under the Radar – NÜUMAGO', 'Tatenda Ndoro', 'Brands', '2025-07-07', 'NÜUMAGO', 'Assets/Nuumago/Cover Nothing.png'),
+(5, 'Local Sound Check – Joshua Futura', 'Tatenda Ndoro', 'Music',  '2025-07-09', 'Joshua Futura', 'Assets/Joshua/Background No Extras.png'),
+(6, 'Brands Under the Radar – THEODD', 'Tatenda Ndoro', 'Design',  '2025-07-11', 'THEODD', 'Assets/TheOdd/Cover Back.png');
+
+(Child table data)
+INSERT INTO article_metrics (article_id, post_id, impressions, engagement_rate, reach) VALUES
+(1, 1, 1840, 0.15, 1600),
+(2, 3, 1560, 0.13, 1410),
+(3, 2, 1735, 0.14, 1550),
+(4, 4, 1490, 0.12, 1330),
+(5, 5, 1650, 0.13, 1480),
+(6, 6, 1590, 0.12, 1400);
+
+-- Sanity Check --
+
+SELECT am.metric_id,
+       am.article_id,
+       am.post_id,
+       a.title        AS article_title,
+       p.caption      AS post_caption
+FROM article_metrics am
+LEFT JOIN articles a          ON a.article_id = am.article_id
+LEFT JOIN instagram_posts p   ON p.post_id   = am.post_id
+WHERE a.article_id IS NULL OR p.post_id IS NULL;
+
+-- ANALYTICS QUERIES --
+
+-- Top Performing Article
+
+SELECT a.title, ROUND(AVG(am.engagement_rate)*100,2) AS engagement_pct
+FROM articles a
+JOIN article_metrics am ON a.article_id = am.article_id
+GROUP BY a.title
+ORDER BY engagement_pct DESC;
+
+-- Monthly Performance Summary
+
+SELECT MONTHNAME(post_date) AS month,
+       SUM(views) AS total_views,
+       SUM(likes) AS total_likes,
+       SUM(comments) AS total_comments
+FROM instagram_posts
+GROUP BY MONTHNAME(post_date)
+ORDER BY MIN(post_date);
+
+-- Article vs Social Reach
+
+SELECT a.title,
+       SUM(am.reach) AS article_reach,
+       SUM(ip.views) AS post_views,
+       ROUND(SUM(ip.likes)/SUM(ip.views)*100,2) AS like_rate_pct
+FROM articles a
+JOIN article_metrics am ON a.article_id = am.article_id
+JOIN instagram_posts ip ON am.post_id = ip.post_id
+GROUP BY a.title
+ORDER BY like_rate_pct DESC;
+
+-- Top 3 Performing Posts per Category
+
+SELECT 
+    a.category,
+    ip.caption,
+    ROUND(am.engagement_rate*100, 2) AS engagement_pct
+FROM article_metrics am
+JOIN articles a ON am.article_id = a.article_id
+JOIN instagram_posts ip ON am.post_id = ip.post_id
+WHERE am.engagement_rate IS NOT NULL
+ORDER BY a.category, engagement_pct DESC;
+
+-- Posts Exceeding Average Engagement
+
+SELECT 
+    ip.caption,
+    ROUND(am.engagement_rate*100,2) AS engagement_pct
+FROM article_metrics am
+JOIN instagram_posts ip ON am.post_id = ip.post_id
+WHERE am.engagement_rate > (
+    SELECT AVG(engagement_rate) FROM article_metrics
+)
+ORDER BY engagement_pct DESC;
+
+-- Follower Conversion
+
+SELECT 
+    ROUND(SUM(am.reach)/SUM(ip.views)*100,2) AS reach_to_view_rate
+FROM article_metrics am
+JOIN instagram_posts ip ON am.post_id = ip.post_id;
+
+--Table Maintenance
+
+(Check for duplicate post captions)
+SELECT caption, COUNT(*) 
+FROM instagram_posts 
+GROUP BY caption 
+HAVING COUNT(*) > 1;
+
+(Identify missing relationships)
+SELECT * 
+FROM article_metrics 
+WHERE post_id IS NULL OR article_id IS NULL;
+
+
